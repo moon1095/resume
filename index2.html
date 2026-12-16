@@ -119,13 +119,14 @@
                 <h4><span style="margin-bottom: 0.5em;">零跑汽车：</span></h4>
                 <ul class="experience-list">
                     <li>
-                        <h3 contenteditable="true">&nbsp; 算法工程师 | 端到端方向 |2025.07-2026.02</h3>
-                        <p contenteditable="true"><b>1.数据挖掘：</b>针对cutin、盲区等 badcase 场景设计挖掘规则；构建打分器正负样本对标注流水线，整合人驾采集数据与 DAgger 数据迭代训练，持续提升纵向决策合理性。</p>
-                        <p contenteditable="true"><b>2. 参与纵向决策打分器中的类人强化学习训练框架：</b>融合人驾轨迹差异、TTC、限速、红绿灯等 reward，组内归一化为 advantage 后以 REINFORCE 策略梯度微调打分器；数据侧引入 DAgger 数据并与联合训练结合。实车测试纵向顿挫显著减少。</p>
+                        <h3 contenteditable="true">&nbsp; 算法工程师 | 端到端方向--纵向 |2025.07-2026.02</h3>
+                        <p contenteditable="true"><b>1.数据挖掘：</b>针对cutin、cross 等 badcase 场景设计挖掘规则；构建打分器正负样本对标注自动化与质检流水线，进行落地冲突及双标注一致性过滤，针对成对偏好关系设计有向图成环检，实现成对监督数据的一致性保障。
+                           </p>
+                        <p contenteditable="true"><b>2. 参与纵向决策打分器中的类人强化学习训练：</b>融合人驾轨迹差异、TTC、限速、红绿灯等 reward，组内归一化为 advantage 后以 REINFORCE 策略梯度微调打分器；数据侧引入 DAgger,以部署策略的在线输出作为标注状态并引入人工排序监督,缓解模仿学习的分布偏移。</p>
                     </li>
                     <li>
-                        <h3 contenteditable="true">算法工程师 | VLA方向 | 2026.03-至今</h3>
-                        <p contenteditable="true"><b>1.数据生产：</b>完成 加减速、变道等 13 类场景的 CoT 的 rule data 挖掘，构建了 150w 数据，并且参与自动标注 CoT 数据 pipeline。</p>
+                        <h3 contenteditable="true">算法工程师 | VLA方向--指令跟随 | 2026.03-至今</h3>
+                        <p contenteditable="true"><b>1.数据生产：</b>完成加减速、变道等 13 类场景的 CoT 的 rule data 挖掘，构建了 150w 数据，并且参与自动标注 CoT 数据 pipeline。</p>
                         <p contenteditable="true"><b>2.参与 Latent-CoT 两阶段训练范式：</b>第一阶段用 LoRA 微调出会写显式 CoT的教师模型；第二阶段把教师输出的 CoT 蒸馏成少量 latent token，让模型通过交叉注意力读取、把推理过程压缩进隐藏表示。推理时不再逐字生成 CoT，一次前向直接出轨迹，既保留推理能力，又省掉文本解码的延迟。</p>
                         <p contenteditable="true"><b>3.语音控车：</b>Qwen3-VL融合 7 路环视相机与语音文本、导航指令，把可学习轨迹 token 注入序列从其隐状态解码动作，以元动作 embedding 为条件预测未来 4 秒轨迹；另设独立分支做 13 类元动作辅助分类。最后以 ADE、FDE、元动作准确率等指标多维评测。</p>
                     </li>
@@ -178,7 +179,53 @@
 #save-btn:hover { background: #34495e; }
 #save-btn:disabled { opacity: .6; cursor: default; }
 #save-status { font-size: 12px; color: #666; background: rgba(255,255,255,.9); padding: 2px 6px; border-radius: 3px; }
+.main p, .main h3, .main h4 { line-height: calc(1.5em + var(--lh-extra, 0px)); }
 </style>
+<script>
+(function () {
+    var main = document.querySelector('.main');
+    var container = document.querySelector('.container');
+    if (!main || !container) return;
+
+    function fit() {
+        main.style.setProperty('--lh-extra', '0px');
+        var units = main.querySelectorAll('.info-unit');
+        if (!units.length) return;
+        var last = units[units.length - 1];
+        var avail = container.clientHeight - 20 - parseFloat(getComputedStyle(last).marginBottom || 0);
+        var used = last.offsetTop + last.offsetHeight;
+        var leftover = avail - used;
+        if (leftover < 2) return;
+
+        var els = main.querySelectorAll('p, h3, h4');
+        var lines = 0;
+        for (var i = 0; i < els.length; i++) {
+            var lh = parseFloat(getComputedStyle(els[i]).lineHeight);
+            if (lh) lines += els[i].offsetHeight / lh;
+        }
+        if (lines < 1) return;
+
+        var extra = leftover / lines;
+        main.style.setProperty('--lh-extra', extra.toFixed(2) + 'px');
+
+        var used2 = last.offsetTop + last.offsetHeight;
+        var leftover2 = avail - used2;
+        if (Math.abs(leftover2) > 2) {
+            extra = Math.max(0, extra + leftover2 / lines);
+            main.style.setProperty('--lh-extra', extra.toFixed(2) + 'px');
+        }
+    }
+
+    function schedule() {
+        clearTimeout(window.__fitTimer);
+        window.__fitTimer = setTimeout(fit, 300);
+    }
+
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', schedule);
+    main.addEventListener('input', schedule);
+})();
+</script>
 <script>
 (function () {
     var btn = document.getElementById('save-btn');
