@@ -7,14 +7,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remodal/1.1.0/remodal-default-theme.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/remodal/1.1.0/remodal.min.js"></script>
-    <script src="static/js/script.js"></script>
+    <script src="static/js/script.js?v=20261217"></script>
 </head>
 
 <body style="padding-right: 0px;">
     <div class="container" id="cv">
         <div class="side">
             <div class="me">
-                <div class="portrait" style="background-image: url('static/image/own.jpg');"></div>
+                <div class="portrait" style="background-image: url('static/image/own.jpg');"><img src="static/image/own.jpg" alt=""></div>
                 
                 <h1 id="username" contenteditable="true">王月</h1>
                 <h4 id="persona-tag" contenteditable="true">自动驾驶/ VLA&nbsp;</h4>
@@ -180,6 +180,21 @@
 #save-btn:disabled { opacity: .6; cursor: default; }
 #save-status { font-size: 12px; color: #666; background: rgba(255,255,255,.9); padding: 2px 6px; border-radius: 3px; }
 .main p, .main h3, .main h4 { line-height: calc(1.5em + var(--lh-extra, 0px)); }
+.portrait img { display: block; width: 95%; height: 95%; margin: 2.5%; border-radius: 50%; object-fit: cover; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; zoom: 1 !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #save-toolbar { display: none !important; }
+    .container {
+        zoom: 0.724;
+        margin: 0 auto;
+        overflow: hidden;
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+    .container, .container * { page-break-inside: avoid; break-inside: avoid; }
+}
 </style>
 <script>
 (function () {
