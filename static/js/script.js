@@ -35,7 +35,9 @@ jQuery(document).ready(function($) {
         portrait_modal.open();
     });
     $('[data-remodal-id=portrait-modal] button').click(function(event) {
-        $(".portrait").css('background-image', 'url("{0}")'.format($("#avatar-url").val()));
+        var avatarUrl = $("#avatar-url").val();
+        $(".portrait").css('background-image', 'url("{0}")'.format(avatarUrl));
+        $(".portrait img").attr('src', avatarUrl);
     });
     var weixin_modal = $('[data-remodal-id=weixin-modal]').remodal();
     $(".weixin").click(function(event) {
